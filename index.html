@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para el amor de mi vida ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle, #a90027, #39000b);
+  color: white;
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+  padding: 25px 15px;
+}
+
+.contenedor {
+  max-width: 520px;
+  margin: auto;
+  padding: 25px 20px;
+}
+
+h1 {
+  color: #ffe7a3;
+  font-size: 34px;
+  text-shadow: 0 0 15px gold;
+}
+
+.arbol {
+  font-size: 100px;
+  animation: brillar 2s infinite alternate;
+}
+
+@keyframes brillar {
+  from { filter: drop-shadow(0 0 5px gold); }
+  to { filter: drop-shadow(0 0 25px gold); }
+}
+
+.intro {
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.regalo {
+  font-size: 95px;
+  cursor: pointer;
+  animation: saltar 1.5s infinite;
+}
+
+@keyframes saltar {
+  50% { transform: translateY(-12px); }
+}
+
+button {
+  background: #ffe7a3;
+  color: #85001c;
+  padding: 14px 25px;
+  border: none;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 15px;
+}
+
+.carta {
+  display: none;
+  background: #fff5df;
+  color: #7b1025;
+  border-radius: 20px;
+  padding: 25px;
+  margin-top: 20px;
+  line-height: 1.8;
+  font-size: 18px;
+  animation: abrir 2s ease;
+}
+
+.carta h2 { color: #b00030; }
+
+@keyframes abrir {
+  from { opacity: 0; transform: scale(.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.nieve {
+  position: fixed;
+  top: -20px;
+  color: white;
+  pointer-events: none;
+  animation: caer linear forwards;
+}
+
+@keyframes caer {
+  to { transform: translateY(110vh); }
+}
+
+.corazon {
+  position: fixed;
+  bottom: -30px;
+  animation: subir 7s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes subir {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.final {
+  color: #ffe7a3;
+  font-size: 23px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+  <h1>🎄 Feliz Navidad, mi princesa 🎄</h1>
+
+  <div class="arbol">🎄</div>
+
+  <p class="intro">
+    Tengo un regalo para ti...
+    pero no es algo que puedas comprar.
+    Es algo que sale directamente
+    de mi corazón. ❤️
+  </p>
+
+  <p>✨ Toca el regalo, mi amor ✨</p>
+
+  <div class="regalo" onclick="abrirCarta()">🎁</div>
+
+  <button onclick="abrirCarta()">
+    Abrir mi regalo ❤️
+  </button>
+
+  <div class="carta" id="carta">
+
+    <h2>💌 Para la mujer que amo</h2>
+
+    Mi amor hermoso:
+
+    <p>
+      En esta Navidad quiero decirte algo
+      que quizás no te digo todas las veces
+      que debería: TE AMO CON TODO MI CORAZÓN.
+    </p>
+
+    <p>
+      Eres una de las cosas más bonitas que
+      me ha regalado la vida. Desde que estamos juntos,
+      mis días tienen una razón
+      más para sonreír.
+    </p>
+
+    <p>
+      No necesito una Navidad perfecta,
+      ni millones de cosas.
+      Lo único que realmente deseo es tenerte
+      a mi lado, abrazarte fuerte y recordarte
+      lo importante que eres para mí.
+    </p>
+
+    <p>
+      Quiero seguir tomándote de la mano,
+      cuidándote, haciéndote reír, apoyándote
+      en tus días difíciles y amándote cada día
+      un poquito más.
+    </p>
+
+    <p>
+      Si pudiera pedir un deseo esta Navidad,
+      sería que la vida me permita compartir
+      muchísimas Navidades más contigo.
+    </p>
+
+    <p class="final">
+      ERES LO MAS HERMOSO QUE ME HA REGALADO LA VIDA. ❤️
+    </p>
+
+    <h2>Te amo hoy, mañana y siempre. 💍</h2>
+
+    <p>
+      Feliz Navidad, mi reina hermosa. 🎄❤️
+    </p>
+
+    <p>Con amor, tu futuro esposo. 💋</p>
+
+  </div>
+
+</div>
+
+<script>
+function abrirCarta() {
+  document.getElementById("carta").style.display = "block";
+}
+
+function crearNieve() {
+  const n = document.createElement("div");
+  n.className = "nieve";
+  n.innerHTML = "❄";
+  n.style.left = Math.random() * 100 + "vw";
+  n.style.fontSize = (10 + Math.random() * 20) + "px";
+  n.style.animationDuration = (3 + Math.random() * 5) + "s";
+  document.body.appendChild(n);
+  setTimeout(() => n.remove(), 8000);
+}
+
+function crearCorazon() {
+  const c = document.createElement("div");
+  c.className = "corazon";
+  c.innerHTML = "❤️";
+  c.style.left = Math.random() * 100 + "vw";
+  c.style.fontSize = "20px";
+  document.body.appendChild(c);
+  setTimeout(() => c.remove(), 7000);
+}
+
+setInterval(crearNieve, 180);
+setInterval(crearCorazon, 900);
+</script>
+
+</body>
+</html>
